@@ -7,6 +7,7 @@ import { RolesGuard } from 'src/common/guards/role.guard';
 import { Roles } from 'src/common/decorators/role';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
+import { MAX_UPLOAD_FILE_SIZE } from 'src/common/constants/upload';
 import { CreateTeacherDto } from './dto/create.dto';
 import { UpdateTeacherDto } from './dto/update.dto';
 
@@ -87,6 +88,9 @@ export class TeachersController {
         }
     })
     @UseInterceptors(FileInterceptor("photo", {
+        limits: {
+            fileSize: MAX_UPLOAD_FILE_SIZE,
+        },
         storage: diskStorage({
             destination: "./src/uploads",
             filename: (req, file, cb) => {
@@ -121,6 +125,9 @@ export class TeachersController {
     @Patch("/:id")
     @ApiConsumes("multipart/form-data")
     @UseInterceptors(FileInterceptor("photo", {
+        limits: {
+            fileSize: MAX_UPLOAD_FILE_SIZE,
+        },
         storage: diskStorage({
             destination: "./src/uploads",
             filename: (req, file, cb) => {

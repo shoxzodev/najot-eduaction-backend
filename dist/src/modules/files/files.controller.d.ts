@@ -3,13 +3,13 @@ export declare class FilesController {
     private readonly filesService;
     constructor(filesService: FilesService);
     getFiles(groupId: number): Promise<{
+        id: number;
+        created_at: Date;
         lesson: {
             id: number;
             created_at: Date;
             topic: string;
         };
-        id: number;
-        created_at: Date;
         originalname: string;
         video_url: string;
         size_mb: number;

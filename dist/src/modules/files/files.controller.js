@@ -22,6 +22,7 @@ const client_1 = require("@prisma/client");
 const jwt_auth_guard_1 = require("../../common/guards/jwt-auth.guard");
 const role_guard_1 = require("../../common/guards/role.guard");
 const role_1 = require("../../common/decorators/role");
+const upload_1 = require("../../common/constants/upload");
 let FilesController = class FilesController {
     filesService;
     constructor(filesService) {
@@ -63,6 +64,9 @@ __decorate([
         }
     }),
     (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)("file", {
+        limits: {
+            fileSize: upload_1.MAX_UPLOAD_FILE_SIZE,
+        },
         storage: (0, multer_1.diskStorage)({
             destination: "./src/uploads/files",
             filename: (req, file, cb) => {

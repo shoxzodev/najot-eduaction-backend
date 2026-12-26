@@ -24,6 +24,7 @@ const create_dto_1 = require("./dto/create.dto");
 const update_dto_1 = require("./dto/update.dto");
 const platform_express_1 = require("@nestjs/platform-express");
 const multer_1 = require("multer");
+const upload_1 = require("../../common/constants/upload");
 const pagination_dto_1 = require("./dto/pagination.dto");
 const create_homework_dto_1 = require("./dto/create.homework.dto");
 let StudentsController = class StudentsController {
@@ -129,6 +130,9 @@ __decorate([
         }
     }),
     (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)("photo", {
+        limits: {
+            fileSize: upload_1.MAX_UPLOAD_FILE_SIZE,
+        },
         storage: (0, multer_1.diskStorage)({
             destination: "./src/uploads",
             filename: (req, file, cb) => {
@@ -168,6 +172,9 @@ __decorate([
         }
     }),
     (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)("file", {
+        limits: {
+            fileSize: upload_1.MAX_UPLOAD_FILE_SIZE,
+        },
         storage: (0, multer_1.diskStorage)({
             destination: "./src/uploads/files",
             filename: (req, file, cb) => {
@@ -207,6 +214,9 @@ __decorate([
     (0, common_1.Patch)("/:id"),
     (0, swagger_1.ApiConsumes)("multipart/form-data"),
     (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)("photo", {
+        limits: {
+            fileSize: upload_1.MAX_UPLOAD_FILE_SIZE,
+        },
         storage: (0, multer_1.diskStorage)({
             destination: "./src/uploads",
             filename: (req, file, cb) => {

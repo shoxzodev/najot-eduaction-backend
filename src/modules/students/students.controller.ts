@@ -9,6 +9,7 @@ import { CreateStudentDto } from './dto/create.dto';
 import { UpdateStudentDto } from './dto/update.dto';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
+import { MAX_UPLOAD_FILE_SIZE } from 'src/common/constants/upload';
 import { PaginationDto } from './dto/pagination.dto';
 import { CreateHomeworkAnswerDto } from './dto/create.homework.dto';
 
@@ -84,6 +85,9 @@ export class StudentsController {
         }
     })
     @UseInterceptors(FileInterceptor("photo", {
+        limits: {
+            fileSize: MAX_UPLOAD_FILE_SIZE,
+        },
         storage: diskStorage({
             destination: "./src/uploads",
             filename: (req, file, cb) => {
@@ -125,6 +129,9 @@ export class StudentsController {
         }
     })
     @UseInterceptors(FileInterceptor("file", {
+        limits: {
+            fileSize: MAX_UPLOAD_FILE_SIZE,
+        },
         storage: diskStorage({
             destination: "./src/uploads/files",
             filename: (req, file, cb) => {
@@ -162,6 +169,9 @@ export class StudentsController {
     @Patch("/:id")
     @ApiConsumes("multipart/form-data")
     @UseInterceptors(FileInterceptor("photo", {
+        limits: {
+            fileSize: MAX_UPLOAD_FILE_SIZE,
+        },
         storage: diskStorage({
             destination: "./src/uploads",
             filename: (req, file, cb) => {

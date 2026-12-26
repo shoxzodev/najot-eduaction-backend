@@ -77,9 +77,9 @@ export declare class HomeworkController {
             group_id: number;
             teacher_id: number | null;
             title: string;
+            file: string | null;
             user_id: number | null;
             lesson_id: number;
-            file: string | null;
         }[];
     }>;
     getGroupHomework(groupId: number, req: Request): Promise<{

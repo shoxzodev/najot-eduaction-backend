@@ -45,6 +45,8 @@ async function bootstrap() {
     }
   })
 
-  await app.listen(process.env.PORT ?? 3000, '0.0.0.0');
+  const server = await app.listen(process.env.PORT ?? 3000, '0.0.0.0');
+  // Disable request timeout so large uploads (up to 5 GB) do not abort mid-transfer
+  server.requestTimeout = 0;
 }
 bootstrap();

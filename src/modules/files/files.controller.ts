@@ -7,6 +7,7 @@ import { Role } from "@prisma/client";
 import { AuthGuard } from "src/common/guards/jwt-auth.guard";
 import { RolesGuard } from "src/common/guards/role.guard";
 import { Roles } from "src/common/decorators/role";
+import { MAX_UPLOAD_FILE_SIZE } from "src/common/constants/upload";
 
 @Controller("files")
 @ApiBearerAuth() 
@@ -38,6 +39,9 @@ export class FilesController {
         }
     })
     @UseInterceptors(FileInterceptor("file", {
+        limits: {
+            fileSize: MAX_UPLOAD_FILE_SIZE,
+        },
         storage: diskStorage({
             destination: "./src/uploads/files",
             filename: (req, file, cb) => {

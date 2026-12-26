@@ -9,6 +9,7 @@ import { ApiBearerAuth, ApiBody, ApiConsumes, ApiOperation } from '@nestjs/swagg
 import { ChangePersonalDataDto } from './dto/change.personal-data.dto';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
+import { MAX_UPLOAD_FILE_SIZE } from 'src/common/constants/upload';
 
 @ApiBearerAuth()
 @Controller('users')
@@ -67,6 +68,9 @@ export class UsersController {
         }
     })
     @UseInterceptors(FileInterceptor("photo", {
+        limits: {
+            fileSize: MAX_UPLOAD_FILE_SIZE,
+        },
         storage: diskStorage({
             destination: "./src/uploads",
             filename: (_, file, cb) => {

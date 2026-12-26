@@ -18,6 +18,7 @@ const homework_service_1 = require("./homework.service");
 const swagger_1 = require("@nestjs/swagger");
 const platform_express_1 = require("@nestjs/platform-express");
 const multer_1 = require("multer");
+const upload_1 = require("../../common/constants/upload");
 const create_dto_1 = require("./dto/create.dto");
 const client_1 = require("@prisma/client");
 const jwt_auth_guard_1 = require("../../common/guards/jwt-auth.guard");
@@ -142,6 +143,9 @@ __decorate([
         }
     }),
     (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)("file", {
+        limits: {
+            fileSize: upload_1.MAX_UPLOAD_FILE_SIZE,
+        },
         storage: (0, multer_1.diskStorage)({
             destination: "./src/uploads/files",
             filename: (req, file, cb) => {
