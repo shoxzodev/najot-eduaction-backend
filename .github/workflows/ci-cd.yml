@@ -74,6 +74,42 @@ jobs:
             echo "=== Building and starting containers ==="
             sudo docker compose up -d --build
 
+            echo "=== Configuring Nginx 5G upload limit ==="
+            if command -v nginx >/dev/null 2>&1 && [ -d /etc/nginx/conf.d ]; then
+              for f in /etc/nginx/nginx.conf /etc/nginx/sites-enabled/* /etc/nginx/conf.d/*.conf; do
+                if [ -f "$f" ] && [ "$f" != "/etc/nginx/conf.d/upload-limit.conf" ] && sudo grep -Eq '^[[:space:]]*client_max_body_size[[:space:]]' "$f"; then
+                  sudo sed -i --follow-symlinks -E 's/^([[:space:]]*client_max_body_size)[[:space:]]+[^;]+;/\1 5G;/g' "$f"
+                fi
+              done
+              sudo rm -f /etc/nginx/conf.d/upload-limit.conf
+              CONF=""
+              if ! sudo grep -Eqs '^[[:space:]]*client_max_body_size[[:space:]]' /etc/nginx/nginx.conf /etc/nginx/conf.d/*.conf; then
+                CONF="${CONF}client_max_body_size 5G;\n"
+              fi
+              if ! sudo grep -Eqs '^[[:space:]]*client_body_timeout[[:space:]]' /etc/nginx/nginx.conf /etc/nginx/conf.d/*.conf; then
+                CONF="${CONF}client_body_timeout 3600s;\n"
+              fi
+              if ! sudo grep -Eqs '^[[:space:]]*proxy_read_timeout[[:space:]]' /etc/nginx/nginx.conf /etc/nginx/conf.d/*.conf; then
+                CONF="${CONF}proxy_read_timeout 3600s;\n"
+              fi
+              if ! sudo grep -Eqs '^[[:space:]]*proxy_send_timeout[[:space:]]' /etc/nginx/nginx.conf /etc/nginx/conf.d/*.conf; then
+                CONF="${CONF}proxy_send_timeout 3600s;\n"
+              fi
+              if ! sudo grep -Eqs '^[[:space:]]*proxy_request_buffering[[:space:]]' /etc/nginx/nginx.conf /etc/nginx/conf.d/*.conf; then
+                CONF="${CONF}proxy_request_buffering off;\n"
+              fi
+              if [ -n "$CONF" ]; then
+                printf "%b" "$CONF" | sudo tee /etc/nginx/conf.d/upload-limit.conf > /dev/null
+              fi
+              if sudo nginx -t; then
+                sudo systemctl reload nginx
+              else
+                sudo rm -f /etc/nginx/conf.d/upload-limit.conf
+                echo "WARNING: nginx -t failed, reverted /etc/nginx/conf.d/upload-limit.conf"
+                exit 1
+              fi
+            fi
+
             echo "=== Cleaning up old images ==="
             sudo docker image prune -f
 
