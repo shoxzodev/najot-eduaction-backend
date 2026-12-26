@@ -17,8 +17,6 @@ const courses_module_1 = require("./modules/courses/courses.module");
 const groups_module_1 = require("./modules/groups/groups.module");
 const rooms_module_1 = require("./modules/rooms/rooms.module");
 const auth_module_1 = require("./modules/auth/auth.module");
-const serve_static_1 = require("@nestjs/serve-static");
-const path_1 = require("path");
 const lessons_module_1 = require("./modules/lessons/lessons.module");
 const attendance_module_1 = require("./modules/attendance/attendance.module");
 const homework_module_1 = require("./modules/homework/homework.module");
@@ -34,10 +32,6 @@ exports.AppModule = AppModule = __decorate([
             jwt_1.JwtModule.register({
                 secret: "shaptoli",
                 global: true
-            }),
-            serve_static_1.ServeStaticModule.forRoot({
-                rootPath: (0, path_1.join)(process.cwd(), "src", "uploads"),
-                serveRoot: "/files"
             }),
             config_1.ConfigModule.forRoot({
                 isGlobal: true

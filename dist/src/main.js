@@ -5,6 +5,7 @@ const app_module_1 = require("./app.module");
 const swagger_1 = require("@nestjs/swagger");
 const common_1 = require("@nestjs/common");
 const path_1 = require("path");
+const video_stream_middleware_1 = require("./common/middleware/video-stream.middleware");
 async function bootstrap() {
     const app = await core_1.NestFactory.create(app_module_1.AppModule);
     app.useGlobalPipes(new common_1.ValidationPipe({
@@ -15,10 +16,12 @@ async function bootstrap() {
             'http://localhost:5173',
             'https://najot-eduaction.vercel.app',
         ],
-        methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+        methods: ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE'],
+        exposedHeaders: ['Content-Range', 'Accept-Ranges', 'Content-Length'],
         credentials: true,
     });
     app.setGlobalPrefix("api/v1");
+    app.use('/files/files', video_stream_middleware_1.videoStreamMiddleware);
     app.useStaticAssets((0, path_1.join)(process.cwd(), 'src', 'uploads'), {
         prefix: '/files',
     });

@@ -4,6 +4,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { ValidationPipe } from '@nestjs/common';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { join } from 'path';
+import { videoStreamMiddleware } from './common/middleware/video-stream.middleware';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
@@ -16,14 +17,18 @@ async function bootstrap() {
     'http://localhost:5173',
     'https://najot-eduaction.vercel.app',
   ],
-  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+  methods: ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE'],
+  exposedHeaders: ['Content-Range', 'Accept-Ranges', 'Content-Length'],
   credentials: true,
   });
   app.setGlobalPrefix("api/v1")
 
-  // Static fayllarni serve qilish (rasm va videolar)
+  // Streaming endpoint (HTTP 206 Partial Content, chunked 1 MB streaming)
+  // Fayllar: http://localhost:3000/files/files/{filename}
+  app.use('/files/files', videoStreamMiddleware);
+
+  // Static fayllarni serve qilish (rasm va boshqa fayllar)
   // Rasmlar: http://localhost:3000/files/{filename}
-  // Videolar: http://localhost:3000/files/files/{filename}
   app.useStaticAssets(join(process.cwd(), 'src', 'uploads'), {
     prefix: '/files',
   });

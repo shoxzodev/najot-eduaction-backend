@@ -107,7 +107,8 @@ let UsersService = class UsersService {
                     full_name: true,
                     email: true,
                     phone: true,
-                    photo: true
+                    photo: true,
+                    created_at: true
                 } });
             const teacherGroup = this
                 .prisma
@@ -135,7 +136,10 @@ let UsersService = class UsersService {
             }, []);
             return {
                 success: true,
-                user: main[0],
+                user: {
+                    ...main[0],
+                    role: userData.role
+                },
                 group: normalizeGroup
             };
         }
@@ -145,7 +149,8 @@ let UsersService = class UsersService {
                     full_name: true,
                     email: true,
                     phone: true,
-                    photo: true
+                    photo: true,
+                    created_at: true
                 } });
             const studentGroup = this.prisma.studentGroup.findMany({ where: {
                     student_id: userData.id
@@ -168,7 +173,10 @@ let UsersService = class UsersService {
             }, []);
             return {
                 success: true,
-                user: parallel[0],
+                user: {
+                    ...parallel[0],
+                    role: userData.role
+                },
                 group: normalizeGroup
             };
         }
@@ -179,12 +187,15 @@ let UsersService = class UsersService {
                     last_name: true,
                     email: true,
                     photo: true,
-                    role: true
+                    role: true,
+                    created_at: true
                 } });
             return {
                 success: true,
-                user: admin,
-                group: []
+                user: {
+                    ...admin,
+                    role: userData.role
+                }
             };
         }
         else {
@@ -195,12 +206,15 @@ let UsersService = class UsersService {
                     phone: true,
                     email: true,
                     photo: true,
-                    role: true
+                    role: true,
+                    created_at: true
                 } });
             return {
                 success: true,
-                user: superadmin,
-                group: []
+                user: {
+                    ...superadmin,
+                    role: userData.role
+                }
             };
         }
     }

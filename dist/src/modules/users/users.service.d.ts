@@ -26,24 +26,28 @@ export declare class UsersService {
     }): Promise<{
         success: boolean;
         user: {
-            id: number;
-            phone: string;
-            email: string;
-            photo: string | null;
-            full_name: string;
-        } | null;
+            role: string;
+            id?: number | undefined;
+            phone?: string | undefined;
+            email?: string | undefined;
+            created_at?: Date | undefined;
+            photo?: string | null | undefined;
+            full_name?: string | undefined;
+        };
         group: any;
     } | {
         success: boolean;
         user: {
-            id: number;
-            first_name: string;
-            last_name: string;
-            role: import(".prisma/client").$Enums.Role;
-            email: string;
-            photo: string | null;
-        } | null;
-        group: never[];
+            role: string;
+            id?: number | undefined;
+            first_name?: string | undefined;
+            last_name?: string | undefined;
+            phone?: string | undefined;
+            email?: string | undefined;
+            created_at?: Date | undefined;
+            photo?: string | null | undefined;
+        };
+        group?: undefined;
     }>;
     changeUserInfo(userData: {
         id: number;
